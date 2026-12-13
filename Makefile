@@ -12,7 +12,7 @@ OUT  := build
 WRAP := tools/wrap/uv5rm-wrap-tool
 APP_MAX := 61440
 
-.PHONY: all setup firmware ping flash dump-cal dump-nor clean FORCE
+.PHONY: all setup firmware ping cps-ping flash dump-cal dump-nor clean FORCE
 all: $(OUT)/bf5rh-fw.BF
 
 setup:
@@ -37,6 +37,9 @@ $(OUT)/bf5rh-fw.BF: $(OUT)/bf5rh-fw.bin $(WRAP)
 
 ping:
 	$(PY) tools/bl_ping.py $(PORT) $(PING_ARGS)
+
+cps-ping:
+	$(PY) tools/bl_ping.py $(PORT) --cps --wait 3 $(PING_ARGS)
 
 flash: $(OUT)/bf5rh-fw.BF
 	@echo "Radio must be in flash mode (hold side key + power on). Do not press PTT."
