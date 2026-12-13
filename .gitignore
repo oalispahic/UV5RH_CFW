@@ -1,0 +1,5 @@
+dumps/*.bin
+*.BF.r1.bin
+*.BF.r2.bin
+__pycache__/
+target/
