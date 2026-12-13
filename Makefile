@@ -51,9 +51,7 @@ dump-cal:
 
 dump-nor:
 	@mkdir -p dumps
-	$(PY) tools/dump_nor.py $(FW)/tools $(PORT) dumps/nor_a.bin
-	$(PY) tools/dump_nor.py $(FW)/tools $(PORT) dumps/nor_b.bin
-	@cmp dumps/nor_a.bin dumps/nor_b.bin && echo 'DUMPS MATCH' || (echo 'DUMPS DIFFER - do not trust them, re-dump'; exit 1)
+	$(PY) tools/dump_nor.py $(FW)/tools $(PORT) dumps/nor_a.bin dumps/nor_b.bin
 
 clean:
 	rm -rf $(OUT)
