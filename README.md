@@ -12,8 +12,8 @@ Custom firmware for the Baofeng UV-5RH (NRF variant). The goal is a better UI, l
 | SPI NOR | XMC 25QH16C, 2 MB. Holds channels, settings, logo and **per-radio calibration at 0xF000–0xF2xx** |
 | Bootloader comms | ✅ Handshake works: 115200 8N1, `CMD_HANDSHAKE "BOOTLOADER"` returns `AA 01 06 00 00 C4 14 EF` (confirmed twice) |
 | Stock app dump | ❌ Not possible from the radio: the bootloader has no read command and Flash Access Protection is on. Use a vendor `.BF` and decrypt it with `tools/unbf.py` (public NRF builds go up to V0.14) |
-| Calibration backup | ⏳ Next step. See "Safe order" below |
-| CFW flashed | ❌ Not yet |
+| Calibration backup | ✅ 2026-12-13: `cal_F000.bin` (4 KB) plus two full 2 MB passes with identical hashes (sha256 `685af3a7…6bde986`). PA tables at 0xF000/40/80 and squelch tables at 0xF0C0/D0 look valid. The dumps are kept off-repo |
+| CFW flashed | ✅ 2026-12-13: sophiel base (`e52b236`) via `make flash`, and it boots. The single-region .BF path is proven on this radio |
 
 ### Bench observations, explained
 - **Flashlight toggles on every bootloader frame.** The bootloader XORs PF7 (GPIOF->ODT bit 7) for each received frame, so it acts as an activity LED. This is normal.
