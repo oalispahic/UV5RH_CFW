@@ -50,6 +50,7 @@ I checked its source (commit 2026-09-06):
 - Never unprotect or mass erase over SWD. It erases the bootloader too.
 
 ## Layout
+- `docs/BUILD_AND_FLASH.md`: step-by-step build, wrap, flash and dump guide (macOS).
 - `docs/plan.md`: full research notes (hardware, .BF format, Ghidra setup, Cardputer wiring, risks).
 - `tools/dump_nor.py`: read-only NOR dump over the cable (needs the CFW running).
 - `tools/unbf.py`: decrypt vendor `.BF` files into `*.r1.bin` (app @0x08001000) and `*.r2.bin` (@0x1FFFE400).
