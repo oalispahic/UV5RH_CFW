@@ -1,6 +1,7 @@
 # UV5RH_CFW top-level build.
 #   make setup              one-time: Rust target/components, cargo-binutils, python deps
 #   make                    build firmware -> build/bf5rh-fw.bin -> wrap -> build/bf5rh-fw.BF (+ roundtrip check)
+#   make ping PORT=...      bootloader handshake only, prints raw RX (PING_ARGS='--dtr 0 --rts 0')
 #   make flash PORT=...     flash build/bf5rh-fw.BF via the stock bootloader (radio in flash mode!)
 #   make dump-cal PORT=...  dump 4 KB calibration block (CFW must be running)
 #   make dump-nor PORT=...  two full 2 MB NOR dumps + compare
@@ -11,7 +12,7 @@ OUT  := build
 WRAP := tools/wrap/uv5rm-wrap-tool
 APP_MAX := 61440
 
-.PHONY: all setup firmware flash dump-cal dump-nor clean FORCE
+.PHONY: all setup firmware ping flash dump-cal dump-nor clean FORCE
 all: $(OUT)/bf5rh-fw.BF
 
 setup:
@@ -33,6 +34,9 @@ $(OUT)/bf5rh-fw.BF: $(OUT)/bf5rh-fw.bin $(WRAP)
 	@mkdir -p $(OUT)/check
 	$(PY) tools/unbf.py $(OUT)/check $@
 	@cmp $(OUT)/check/bf5rh-fw.BF.r1.bin $< && echo 'ROUNDTRIP_OK: .BF decrypts back to the built binary'
+
+ping:
+	$(PY) tools/bl_ping.py $(PORT) $(PING_ARGS)
 
 flash: $(OUT)/bf5rh-fw.BF
 	@echo "Radio must be in flash mode (hold side key + power on). Do not press PTT."
