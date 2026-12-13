@@ -1,4 +1,4 @@
-# Build and flash the base CFW (macOS)
+# Build and flash the base CFW (Linux and macOS)
 
 Base: [sophiel-meow/bf-5rh-firmware-open](https://github.com/sophiel-meow/bf-5rh-firmware-open), pinned to commit **`e52b236`** ("spectrum app"). I build-tested that commit on Linux:
 - The build gives `bf5rh-fw.bin` = **57,492 bytes**. The limit is 61,440 (60 KB).
@@ -6,6 +6,15 @@ Base: [sophiel-meow/bf-5rh-firmware-open](https://github.com/sophiel-meow/bf-5rh
 - The wrapped file decrypts back byte-for-byte with `tools/unbf.py`.
 
 Nothing has been run against a radio yet.
+
+## Linux differences (read first if you're on Linux)
+- Compiler for the wrap tool: `sudo apt install build-essential git python3-venv` (or your distro's equivalent) instead of `xcode-select`.
+- Serial port: `/dev/ttyUSB0` (CH340/CP210x/PL2303 cables) instead of `/dev/cu.*`. Check with `ls /dev/ttyUSB* /dev/ttyACM*` and `dmesg | tail`.
+- Permissions: `sudo usermod -aG dialout $USER` (on Arch: `uucp`), then log out and back in.
+- **ModemManager** can grab new serial ports and send AT probes, which corrupts the session. Stop it while flashing: `sudo systemctl stop ModemManager`.
+- Hashes: `sha256sum` instead of `shasum -a 256`.
+- Paths: replace `~/Documents/projekti` below with wherever you clone the repos on the server.
+- Over SSH: run the flash and dumps inside `tmux` or `screen`, so a dropped connection doesn't kill a run half-way.
 
 ## 0. One-time setup
 
