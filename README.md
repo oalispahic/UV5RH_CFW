@@ -29,15 +29,11 @@ I checked its source (commit 2026-09-06):
 - Flashing the MCU never touches the NOR.
 
 1. Optional: read your channels with the stock CPS or CHIRP while the radio is still stock.
-2. Build sophiel's firmware **unmodified**, then wrap it with amoxu's `uv5rm-wrap-tool -m wrap`.
-3. Enter the bootloader (hold the side key at power-on) and run `tools/flash.py <fw.BF> <port>` from sophiel's repo.
+2. Run `make`, which builds `firmware/` unmodified, wraps it and checks it.
+3. Enter the bootloader (hold the side key at power-on) and run `make flash PORT=/dev/ttyUSB0`.
 4. Power on and **touch nothing**: no keys, no PTT.
-5. Dump the calibration block first:
-   `python3 tools/dump_nor.py <sophiel>/tools <port> dumps/cal_F000.bin --start 0xF000 --len 0x1000`
-6. Do two full dumps:
-   `python3 tools/dump_nor.py <sophiel>/tools <port> dumps/nor_a.bin`
-   `python3 tools/dump_nor.py <sophiel>/tools <port> dumps/nor_b.bin`
-   The sha256 hashes **must match**. Expect about 5–15 minutes per pass.
+5. `make dump-cal PORT=…` dumps the 4 KB calibration block.
+6. `make dump-nor PORT=…` does two full dumps, which must end in `DUMPS MATCH`.
 7. **Pull the battery** rather than using the power key.
 8. Copy `dumps/` somewhere off this machine as well.
 
@@ -50,11 +46,15 @@ I checked its source (commit 2026-09-06):
 - Never unprotect or mass erase over SWD. It erases the bootloader too.
 
 ## Layout
-- `docs/BUILD_AND_FLASH.md`: step-by-step build, wrap, flash and dump guide (Linux and macOS).
-- `docs/plan.md`: full research notes (hardware, .BF format, Ghidra setup, Cardputer wiring, risks).
+- `Makefile`: `make setup`, `make`, `make flash PORT=…`, `make dump-cal`, `make dump-nor`.
+- `firmware/`: the CFW, a copy of sophiel's bf-5rh-firmware-open at `e52b236` (GPL-3.0). This is where our changes go.
+- `tools/wrap/`: amoxu's uv5rm-wrap-tool, which encrypts and wraps a .BF (BSD-3).
 - `tools/dump_nor.py`: read-only NOR dump over the cable (needs the CFW running).
-- `tools/unbf.py`: decrypt vendor `.BF` files into `*.r1.bin` (app @0x08001000) and `*.r2.bin` (@0x1FFFE400).
-- `dumps/`: your NOR dumps. Git-ignored by default, because they're per-radio data.
+- `tools/unbf.py`: decrypts vendor `.BF` files into `*.r1.bin` (app at 0x08001000) and `*.r2.bin` (at 0x1FFFE400).
+- `docs/BUILD_AND_FLASH.md`: **start here**.
+- `docs/plan.md`: research notes (hardware, .BF format, Ghidra setup, risks).
+- `UPSTREAM.md`: provenance and licenses.
+- `dumps/`: your NOR dumps (git-ignored).
 
 ## References
 - https://github.com/sophiel-meow/bf-5rh-firmware-open: Rust CFW base and flasher

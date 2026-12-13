@@ -3,3 +3,5 @@ dumps/*.bin
 *.BF.r2.bin
 __pycache__/
 target/
+build/
+tools/wrap/uv5rm-wrap-tool
