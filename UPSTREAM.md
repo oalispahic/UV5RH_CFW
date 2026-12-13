@@ -9,6 +9,7 @@ Both were copied in as plain files, without their git history.
 
 Local changes to `firmware/`:
 - removed `make.sh`. The top-level `Makefile` replaces it.
+- `tools/cps_proto.py`: added a 250 ms settle delay after opening the port, and raised the number of handshake attempts from 5 to 10.
 
 Because `firmware/` is GPL-3.0, anything distributed from this repo that is built from it must be distributed under GPL-3.0 too.
 

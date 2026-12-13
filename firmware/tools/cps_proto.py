@@ -27,7 +27,7 @@ ERR_NAMES = {
 
 HANDSHAKE = b"PROGRAMBF-5RH"
 ACK = 0x06
-HANDSHAKE_ATTEMPTS = 5
+HANDSHAKE_ATTEMPTS = 10
 HANDSHAKE_TIMEOUT_S = 1.0
 FRAME_TIMEOUT_S = 2.0
 MAX_RETRIES = 5
@@ -86,6 +86,9 @@ class CpsSession:
     def __init__(self, port_name: str, baud: int = 115200, reboot: bool = True):
         self.reboot = reboot
         self.port = serial.Serial(port_name, baudrate=baud, timeout=0.03)
+        # Let the USB-serial adapter settle after open (DTR/RTS toggle) before
+        # the first byte; immediate writes were observed to go unanswered.
+        time.sleep(0.25)
         self._handshake()
 
     def __enter__(self) -> "CpsSession":
